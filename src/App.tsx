@@ -94,10 +94,28 @@ const projects = [
       'Interactive predictions and what-if scenarios',
     ],
     url: 'https://github.com/MdJahid10080/customer-life-time-value-analysis',
+    deployment: 'https://customer-life-time-value-analysis-o5dpapbehwvmafn4exwpzy.streamlit.app/',
     art: 'customer',
   },
   {
     number: '02',
+    title: 'Loan Approval Prediction',
+    type: 'PYTHON · MACHINE LEARNING · RANDOM FOREST · STREAMLIT',
+    description:
+      'An interactive machine-learning application that estimates whether a loan application is likely to be approved or rejected using applicant and financial information. It uses a Random Forest classifier and presents prediction probability estimates and global feature importance. This is an educational demonstration, not a real lending decision system.',
+    tags: ['Python', 'Pandas', 'Scikit-learn', 'Random Forest', 'Streamlit'],
+    features: [
+      'Applicant form with input validation',
+      'Loan status prediction with probability estimates',
+      'Global Random Forest feature-importance chart',
+      'Model evaluation with cross-validation in the notebook',
+    ],
+    url: 'https://github.com/MdJahid10080/loan-approval-prediction',
+    deployment: 'https://mdjahid10080-loan-approval-prediction-app-vqlsza.streamlit.app/',
+    art: 'sales',
+  },
+  {
+    number: '03',
     title: 'Sales Performance Dashboard',
     type: 'MICROSOFT EXCEL · SALES ANALYSIS',
     description:
@@ -113,7 +131,7 @@ const projects = [
     art: 'sales',
   },
   {
-    number: '03',
+    number: '04',
     title: 'Samsung Sales Analysis Dashboard',
     type: 'MICROSOFT POWER BI · INTERACTIVE DASHBOARD',
     description:
@@ -129,7 +147,7 @@ const projects = [
     art: 'samsung',
   },
   {
-    number: '04',
+    number: '05',
     title: 'Online Book Store SQL Analysis',
     type: 'POSTGRESQL · SQL ANALYSIS · DATASET EXPLORATION',
     description:
@@ -687,14 +705,26 @@ function App() {
                         <span key={tag}>{tag}</span>
                       ))}
                     </div>
-                    <a
-                      className="project-link"
-                      href={project.url}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      View on GitHub <ArrowUpRight size={17} />
-                    </a>
+                    <div className="project-links">
+                      {project.deployment && (
+                        <a
+                          className="project-link"
+                          href={project.deployment}
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          Try Live App <ArrowUpRight size={17} />
+                        </a>
+                      )}
+                      <a
+                        className="project-link"
+                        href={project.url}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        View on GitHub <ArrowUpRight size={17} />
+                      </a>
+                    </div>
                   </div>
                 </article>
               ))}
